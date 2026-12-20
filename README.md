@@ -41,7 +41,61 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+int isLeapYear(int year)
+{
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
+int daysInMonth(int month, int year)
+{
+    switch (month)
+    {
+        case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+            return 31;
+        case 4: case 6: case 9: case 11:
+            return 30;
+        case 2:
+            return isLeapYear(year) ? 29 : 28;
+        default:
+            return 0;
+    }
+}
+
+int isValidDate(int day, int month, int year)
+{
+    if (year < 1)
+        return 0;
+    if (month < 1 || month > 12)
+        return 0;
+    if (day < 1 || day > daysInMonth(month, year))
+        return 0;
+    return 1;
+}
+
+int main(void)
+{
+    int day, month, year;
+    char extra;
+
+    printf("Enter a date (DD/MM/YYYY): ");
+    if (scanf("%d/%d/%d%c", &day, &month, &year, &extra) < 3)
+    {
+        printf("Invalid format. Use DD/MM/YYYY.\n");
+        return 1;
+    }
+
+    if (isValidDate(day, month, year))
+        printf("%02d/%02d/%04d is a valid date.\n", day, month, year);
+    else
+        printf("%02d/%02d/%04d is NOT a valid date.\n", day, month, year);
+
+    return 0;
+}
 # Output:
+<img width="1917" height="1017" alt="Screenshot 2026-12-20 082201" src="https://github.com/user-attachments/assets/4d5f9160-9a3b-496c-a522-d81675a2d0ed" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +143,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Returns the larger of the two numbers
+double max(double a, double b)
+{
+    return (a > b) ? a : b;
+}
+
+// Returns the smaller of the two numbers
+double min(double a, double b)
+{
+    return (a < b) ? a : b;
+}
+
+int main(void)
+{
+    double num1, num2;
+
+    printf("Enter two numbers: ");
+    if (scanf("%lf %lf", &num1, &num2) != 2)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Maximum value: %.2f\n", max(num1, num2));
+    printf("Minimum value: %.2f\n", min(num1, num2));
+
+    return 0;
+}
 # Output:
+
+<img width="1917" height="1013" alt="Screenshot 2026-12-20 082241" src="https://github.com/user-attachments/assets/d6a74ca4-f2b7-49b7-9e05-623d3fead51f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +224,47 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+// Converts Celsius to Fahrenheit: F = C * 9/5 + 32
+double celsiusToFahrenheit(double celsius)
+{
+    return celsius * 9.0 / 5.0 + 32.0;
+}
+
+// Converts Fahrenheit to Celsius: C = (F - 32) * 5/9
+double fahrenheitToCelsius(double fahrenheit)
+{
+    return (fahrenheit - 32.0) * 5.0 / 9.0;
+}
+
+int main(void)
+{
+    double celsius, fahrenheit;
+
+    printf("Enter temperature in Celsius: ");
+    if (scanf("%lf", &celsius) != 1)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Enter temperature in Fahrenheit: ");
+    if (scanf("%lf", &fahrenheit) != 1)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("\n%.2f C = %.2f F\n", celsius, celsiusToFahrenheit(celsius));
+    printf("%.2f F = %.2f C\n", fahrenheit, fahrenheitToCelsius(fahrenheit));
+
+    return 0;
+}
 # Output:
+
+<img width="1917" height="1015" alt="Screenshot 2026-12-20 082335" src="https://github.com/user-attachments/assets/9f525c5a-65df-4022-af4a-d25dd99dc563" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +312,73 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+#define SIZE 4
+
+// Prints the matrix in clockwise spiral order, starting at the top-left
+void spiralPrint(int matrix[SIZE][SIZE], int rows, int cols)
+{
+    int top = 0, bottom = rows - 1;
+    int left = 0, right = cols - 1;
+
+    while (top <= bottom && left <= right)
+    {
+        // Top row: left to right
+        for (int j = left; j <= right; j++)
+            printf("%d ", matrix[top][j]);
+        top++;
+
+        // Right column: top to bottom
+        for (int i = top; i <= bottom; i++)
+            printf("%d ", matrix[i][right]);
+        right--;
+
+        // Bottom row: right to left
+        if (top <= bottom)
+        {
+            for (int j = right; j >= left; j--)
+                printf("%d ", matrix[bottom][j]);
+            bottom--;
+        }
+
+        // Left column: bottom to top
+        if (left <= right)
+        {
+            for (int i = bottom; i >= top; i--)
+                printf("%d ", matrix[i][left]);
+            left++;
+        }
+    }
+    printf("\n");
+}
+
+int main(void)
+{
+    int matrix[SIZE][SIZE];
+
+    printf("Enter the elements of the %dx%d matrix:\n", SIZE, SIZE);
+    for (int i = 0; i < SIZE; i++)
+    {
+        for (int j = 0; j < SIZE; j++)
+        {
+            if (scanf("%d", &matrix[i][j]) != 1)
+            {
+                printf("Invalid input.\n");
+                return 1;
+            }
+        }
+    }
+
+    printf("\nSpiral order: ");
+    spiralPrint(matrix, SIZE, SIZE);
+
+    return 0;
+}
 # Output:
+
+<img width="1917" height="1018" alt="Screenshot 2026-12-20 082452" src="https://github.com/user-attachments/assets/a3a101f0-b80a-469c-9c18-cde5fa6350f6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +413,63 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+#define MAX 200
+
+// Converts the first and last characters, and the characters
+// immediately before and after each space, to uppercase
+void convertCase(char str[])
+{
+    int len = (int)strlen(str);
+
+    if (len == 0)
+        return;
+
+    // First and last characters
+    str[0] = (char)toupper((unsigned char)str[0]);
+    str[len - 1] = (char)toupper((unsigned char)str[len - 1]);
+
+    // Characters before and after each space
+    for (int i = 0; i < len; i++)
+    {
+        if (str[i] == ' ')
+        {
+            if (i > 0)
+                str[i - 1] = (char)toupper((unsigned char)str[i - 1]);
+            if (i < len - 1)
+                str[i + 1] = (char)toupper((unsigned char)str[i + 1]);
+        }
+    }
+}
+
+int main(void)
+{
+    char str[MAX];
+
+    printf("Enter a string: ");
+    if (fgets(str, sizeof(str), stdin) == NULL)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    // Remove the trailing newline left by fgets()
+    str[strcspn(str, "\n")] = '\0';
+
+    convertCase(str);
+
+    printf("Converted string: %s\n", str);
+
+    return 0;
+}
 # Output:
+
+<img width="1907" height="1016" alt="Screenshot 2026-12-20 082533" src="https://github.com/user-attachments/assets/562ba8fb-91ff-408c-9701-5d45b60434b3" />
+
 # Result: 
+Thus, the program was implemented and executed successfully, and the required output was obtained.
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
